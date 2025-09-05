@@ -37,7 +37,7 @@ def get_path(basepath, meshpath):
 	meshpath = basepath+meshpath.replace('GMS', 'CACHE')
 	return meshpath
 
-startpath = 'G:\\Projects\\binreverse_engeneer\\'
+startpath = os.path.abspath(os.getcwd())
 
 algodoo_make_obj = algodoo_maker.algodoo_maker('out')
 
@@ -58,7 +58,7 @@ def meshgetter(filename):
 
 texdone = []
 def add_texture(tex_name):
-	texname = get_path(startpath+'Data\\Textures\\', tex_name)
+	texname = get_path(startpath+'\\Data\\Textures\\', tex_name)
 	if texname not in texdone: 
 		algo_obj.zipfile.write(texname, arcname=os.path.basename(texname))
 		texdone.append(texname)
