@@ -7,8 +7,8 @@ import os
 from objects import binrw
 byr_map = binrw.binread()
 
-FILENAME = 'Data/Levels/BONUS 1.MAP'
-STARTPOS = 0x478
+FILENAME = 'Data/Levels/TUTORIAL 04.MAP'
+STARTPOS = 0x309
 
 
 byr_map.load_file(FILENAME)
@@ -74,10 +74,10 @@ def between_to_one(minputv, maxval, value): return 0 if minputv == maxval else (
 
 for msf_obj in all_objects:
 	posx = (msf_obj.floats_1[1])/zoomd
-	posy = (msf_obj.floats_1[0])/zoomd
+	posy = (-(msf_obj.floats_1[0]))/zoomd
 
-	endx = (msf_obj.floats_3[1])/zoomd
-	endy = (msf_obj.floats_3[0])/zoomd
+	#endx = (msf_obj.floats_3[1])/zoomd
+	#endy = ((msf_obj.floats_3[0])-1)/zoomd
 
 	#rot = msf_obj.floats_1[5]
 	#rot = rot/180
@@ -87,14 +87,8 @@ for msf_obj in all_objects:
 		meshbuf = meshgetter(meshpath)
 		if meshbuf is not None:
 			if maxmesh>meshc or maxmesh==0:
-				x_v = between_to_one(min(meshbuf[:,0]), max(meshbuf[:,0]), meshbuf[:,0])
-				y_v = between_to_one(min(meshbuf[:,1]), max(meshbuf[:,1]), meshbuf[:,1])
-
-				meshbuf[:,0] = between_from_one(posx, endx, x_v)
-				meshbuf[:,1] = between_from_one(posy, endy, y_v)
-
-				posx = between_from_one(posx, endx, 0.5)
-				posy = between_from_one(posy, endy, 0.5)
+				#meshbuf[:,0] = between_from_one(posx, endx, x_v)
+				#meshbuf[:,1] = between_from_one(posy, endy, y_v)
 
 				#if meshpath == 'Data/Objects/MESHDEF/0021.CACHE':
 					#with algodoo_make_obj.make_group('Scene.AddCircle') as algo_obj:
